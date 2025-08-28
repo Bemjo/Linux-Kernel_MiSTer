@@ -878,7 +878,7 @@ static void wiimod_nunchuk_in_ext(struct wiimote_data *wdata, const __u8 *ext)
 	z -= 0x200;
 
 	input_report_abs(wdata->extension.input, ABS_HAT0X, bx);
-	input_report_abs(wdata->extension.input, ABS_HAT0Y, by);
+	input_report_abs(wdata->extension.input, ABS_HAT0Y, -by);
 
 	input_report_abs(wdata->extension.input, ABS_RX, x);
 	input_report_abs(wdata->extension.input, ABS_RY, y);
@@ -1130,9 +1130,9 @@ static void wiimod_classic_in_ext(struct wiimote_data *wdata, const __u8 *ext)
 	lt <<= 1;
 
 	input_report_abs(wdata->extension.input, ABS_HAT1X, lx);
-	input_report_abs(wdata->extension.input, ABS_HAT1Y, ly);
+	input_report_abs(wdata->extension.input, ABS_HAT1Y, -ly);
 	input_report_abs(wdata->extension.input, ABS_HAT2X, rx - 0x20);
-	input_report_abs(wdata->extension.input, ABS_HAT2Y, ry - 0x20);
+	input_report_abs(wdata->extension.input, ABS_HAT2Y, 0x20 - ry);
 	input_report_abs(wdata->extension.input, ABS_HAT3X, rt);
 	input_report_abs(wdata->extension.input, ABS_HAT3Y, lt);
 
